@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Data and large artifacts
+datasets/raw/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+outputs/*
+!outputs/.gitkeep
+!outputs/samples/.gitkeep
+!outputs/logs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Logs
+*.log
+runs/
+tb_logs/
+
+# OS
+.DS_Store
+Thumbs.db

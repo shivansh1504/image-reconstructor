@@ -1,0 +1,47 @@
+# Core deep learning
+torch>=2.1.0
+torchvision>=0.16.0
+torchaudio>=2.1.0
+
+# Image processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+scikit-image>=0.22.0
+imageio>=2.31.0
+
+# Numerical and scientific
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.13.0
+tensorboard>=2.15.0
+
+# Utilities
+PyYAML>=6.0
+tqdm>=4.66.0
+einops>=0.7.0
+
+# Metrics
+lpips>=0.1.4
+pytorch-fid>=0.3.0
+torchmetrics>=1.2.0
+
+# Frontend / API
+gradio>=4.0.0
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: dataset download utilities
+requests>=2.31.0
+
+# CUDA notes:
+# For CUDA 12.1: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# For CUDA 11.8: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# For CPU only:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu

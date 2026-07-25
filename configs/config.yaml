@@ -1,0 +1,105 @@
+# =================================================================
+# ResNet-GAN Artwork Restoration - Master Configuration
+# =================================================================
+project:
+  name: "ResNet-GAN-Artwork-Restoration"
+  version: "1.0.0"
+  seed: 42
+
+paths:
+  dataset_root: "./datasets/raw"
+  processed_root: "./datasets/processed"
+  checkpoint_dir: "./checkpoints"
+  output_dir: "./outputs"
+  sample_dir: "./outputs/samples"
+  log_dir: "./outputs/logs"
+
+data:
+  image_size: 256
+  channels: 3
+  batch_size: 2
+  num_workers: 0
+  val_split: 0.1
+  pin_memory: true
+  cache: false
+  extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"]
+  normalize_mean: [0.5, 0.5, 0.5]
+  normalize_std:  [0.5, 0.5, 0.5]
+
+degradation:
+  prob_crack: 0.6
+  prob_scratch: 0.6
+  prob_noise: 0.7
+  prob_blur: 0.4
+  prob_missing: 0.5
+  prob_fade: 0.5
+  prob_jpeg: 0.4
+  prob_dust: 0.5
+  prob_text: 0.2
+  max_cracks: 12
+  max_scratches: 18
+  max_dust: 50
+  noise_sigma_range: [0.01, 0.08]
+  blur_kernel_range: [3, 9]
+  jpeg_quality_range: [25, 70]
+  fade_strength_range: [0.05, 0.30]
+  missing_max_holes: 4
+  missing_max_size: 64
+
+model:
+  generator:
+    encoder_backbone: "resnet34"   # resnet34 | resnet50
+    pretrained: true
+    base_channels: 64
+    use_attention: true
+    out_activation: "tanh"
+  discriminator:
+    base_channels: 64
+    n_layers: 3
+    use_spectral_norm: true
+    use_residual: true
+
+loss:
+  lambda_adv: 1.0
+  lambda_l1: 100.0
+  lambda_perceptual: 10.0
+  lambda_ssim: 5.0
+  lambda_fm: 5.0
+  vgg_layers: ["relu1_2", "relu2_2", "relu3_3", "relu4_3"]
+
+train:
+  epochs: 3
+  lr_g: 0.0002
+  lr_d: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  weight_decay: 0.0
+  amp: true
+  grad_clip: 1.0
+  grad_accum_steps: 1
+  d_steps_per_g: 1
+  scheduler: "cosine"   # cosine | step | none
+  warmup_epochs: 2
+  save_every: 5
+  sample_every: 1
+  val_every: 1
+  log_every: 50
+  early_stop_patience: 20
+  resume: null   # path to checkpoint or null
+
+inference:
+  checkpoint: "./checkpoints/generator_best.pt"
+  output_dir: "./outputs/inference"
+  tile: false
+  tile_size: 256
+  tile_overlap: 32
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_image_mb: 16
+
+frontend:
+  host: "0.0.0.0"
+  port: 7860
+  theme: "dark"
